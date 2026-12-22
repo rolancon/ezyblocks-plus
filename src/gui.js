@@ -8286,6 +8286,15 @@ IDE_Morph.prototype.reflectLanguage = function (lang, callback, noSave) {
     var projectData, onComplete, name, tutorial,
         urlBar = location.hash;
     SnapTranslator.language = lang;
+    this.paletteWidth = (lang === 'es-latam') ? 270 : 210;
+    if (typeof window !== 'undefined' && window.history && window.history.replaceState &&
+        window.location && /^https?:$/.test(window.location.protocol)) {
+        try {
+            var nextUrl = new URL(window.location.href);
+            nextUrl.searchParams.set('lang', lang);
+            window.history.replaceState(null, '', nextUrl.pathname + nextUrl.search + nextUrl.hash);
+        } catch (err) {}
+    }
     if (!this.loadNewProject) {
         if (this.scene.createdFromTemplate) {
             name = this.scene.name;
