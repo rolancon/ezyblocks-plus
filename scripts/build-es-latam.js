@@ -23,6 +23,7 @@ const EXPLICIT_OVERRIDES = {
   "when _ clicked": "al hacer clic en _",
   "when _ key pressed _": "al presionar la tecla _ _",
   "add _ to _": "agregar _ a _",
+  "else if _ _": "si no, si _ _",
   "pick up": "tomar",
   "mouse down?": "¿mouse presionado?",
   "mouse position": "posición del mouse",
