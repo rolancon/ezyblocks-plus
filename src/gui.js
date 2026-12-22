@@ -12422,8 +12422,12 @@ SpriteIconMorph.prototype.step = function () {
 SpriteIconMorph.prototype.fixLayout = function () {
     if (!this.thumbnail || !this.label) {return null; }
 
+    var contentWidth = this.object instanceof StageMorph
+        ? Math.max(this.thumbnail.width(), this.label.children[0].width() + 4)
+        : this.thumbnail.width();
+
     this.bounds.setWidth(
-        this.thumbnail.width()
+        contentWidth
             + this.outline * 2
             + this.edge * 2
             + this.padding * 2
@@ -12450,7 +12454,7 @@ SpriteIconMorph.prototype.fixLayout = function () {
     this.label.setWidth(
         Math.min(
             this.label.children[0].width(), // the actual text
-            this.thumbnail.width()
+            contentWidth
         )
     );
     this.label.setCenter(this.center());
