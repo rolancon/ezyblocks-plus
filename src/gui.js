@@ -853,9 +853,9 @@ IDE_Morph.prototype.openIn = function (world) {
     }
 
     if (launcherLangSetting()) {
-        // launch with this non-persistent lang setting
+        // launch with URL lang setting and persist it as the new default preference
         this.loadNewProject = true;
-        this.setLanguage(launcherLangSetting(), interpretUrlAnchors, true);
+        this.setLanguage(launcherLangSetting(), interpretUrlAnchors);
     } else if (this.userLanguage) {
         this.loadNewProject = true;
         this.setLanguage(this.userLanguage, interpretUrlAnchors);
@@ -1155,32 +1155,83 @@ IDE_Morph.prototype.createLogo = function () {
         "gg==";
 
     this.logo.render = function (ctx) {
-        var cy = Math.round((this.height() - 2) / 2) + 0.5;
+        var barH = this.height() - 2,
+            scale = 0.41,
+            ox = 8,
+            oy = -0.5,
+            codeEnd,
+            pillX,
+            pillY = 4,
+            pillH = 18,
+            pillPadX = 9,
+            pillLabel = 'EzyBlocks Plus',
+            pillW;
         // EzyCode black-and-yellow header bar
         ctx.fillStyle = '#111827';
         ctx.fillRect(0, 0, this.width(), this.height());
         ctx.fillStyle = '#FFC93C';
-        ctx.fillRect(0, this.height() - 2, this.width(), 2);
-        // Crisp canvas-drawn EzyBlocks Plus wordmark (never taints world canvas)
+        ctx.fillRect(0, barH, this.width(), 2);
+        // Exact EzyCode puzzle-block wordmark + EzyBlocks Plus pill badge (matching Beginner)
         ctx.save();
-        ctx.textBaseline = 'middle';
+        ctx.translate(ox, oy);
+        ctx.scale(scale, scale);
+        ctx.beginPath();
+        ctx.moveTo(3, 15);
+        ctx.quadraticCurveTo(3, 10, 8, 10);
+        ctx.lineTo(13, 10);
+        ctx.lineTo(17, 14);
+        ctx.lineTo(27, 14);
+        ctx.lineTo(31, 10);
+        ctx.lineTo(56, 10);
+        ctx.quadraticCurveTo(61, 10, 61, 15);
+        ctx.lineTo(61, 47);
+        ctx.quadraticCurveTo(61, 52, 56, 52);
+        ctx.lineTo(31, 52);
+        ctx.lineTo(27, 56);
+        ctx.lineTo(17, 56);
+        ctx.lineTo(13, 52);
+        ctx.lineTo(8, 52);
+        ctx.quadraticCurveTo(3, 52, 3, 47);
+        ctx.closePath();
+        ctx.fillStyle = '#FFC93C';
+        ctx.fill();
+        ctx.strokeStyle = '#d9a514';
+        ctx.lineWidth = 2.5;
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+        ctx.font = 'bold 25px "DejaVu Sans", Arial, sans-serif';
+        ctx.textBaseline = 'alphabetic';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#1f2a44';
+        ctx.fillText('Ezy', 32, 42);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText('Code', 66, 42);
+        codeEnd = ox + (66 + ctx.measureText('Code').width) * scale;
+        ctx.restore();
+
+        // Yellow rounded pill badge: "EzyBlocks Plus"
+        ctx.save();
+        ctx.font = '800 11px "DejaVu Sans", Arial, sans-serif';
+        pillX = Math.round(codeEnd) + 8;
+        pillW = Math.ceil(ctx.measureText(pillLabel).width) + pillPadX * 2;
+        ctx.save();
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.22)';
+        ctx.shadowBlur = 2;
+        ctx.shadowOffsetY = 1;
         ctx.fillStyle = '#FFC93C';
         ctx.beginPath();
         if (ctx.roundRect) {
-            ctx.roundRect(8, 4, 34, 18, 4);
+            ctx.roundRect(pillX, pillY, pillW, pillH, pillH / 2);
         } else {
-            ctx.rect(8, 4, 34, 18);
+            ctx.rect(pillX, pillY, pillW, pillH);
         }
         ctx.fill();
-        ctx.fillStyle = '#111827';
-        ctx.font = 'bold 12px sans-serif';
-        ctx.fillText('Ezy', 14, cy);
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = 'bold 13px sans-serif';
-        ctx.fillText('Blocks', 47, cy);
-        ctx.fillStyle = '#FFC93C';
-        ctx.font = 'bold 13px sans-serif';
-        ctx.fillText('Plus', 94, cy);
+        ctx.restore();
+        ctx.fillStyle = '#1F2A44';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(pillLabel, pillX + pillPadX, pillY + pillH / 2 + 0.5);
         ctx.restore();
     };
 
@@ -1198,7 +1249,7 @@ IDE_Morph.prototype.createLogo = function () {
     };
 
     this.logo.color = BLACK;
-    this.logo.setExtent(new Point(200, 28)); // dimensions are fixed
+    this.logo.setExtent(new Point(242, 28)); // dimensions are fixed
     this.add(this.logo);
 };
 
