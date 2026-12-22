@@ -8,7 +8,7 @@ if (self.location.hostname === 'localhost' ||
     cacheBuster = Date.now();
 }
 var snapVersion = '12.4.6',
-    cacheName = `ezyblocks-plus-pwa-${snapVersion}-v9`,
+    cacheName = `ezyblocks-plus-pwa-${snapVersion}-v10`,
     filesToCache = [
         './',
         'index.html',

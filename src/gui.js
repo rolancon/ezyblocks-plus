@@ -856,8 +856,10 @@ IDE_Morph.prototype.openIn = function (world) {
         // launch with this non-persistent lang setting
         this.loadNewProject = true;
         this.setLanguage(launcherLangSetting(), interpretUrlAnchors, true);
+    } else if (this.userLanguage) {
+        this.loadNewProject = true;
+        this.setLanguage(this.userLanguage, interpretUrlAnchors);
     } else {
-        // Always default to English when no ?lang= parameter is given
         this.onNextStep = () => interpretUrlAnchors.call(this);
     }
 
