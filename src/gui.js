@@ -1146,31 +1146,32 @@ IDE_Morph.prototype.createLogo = function () {
         "gg==";
 
     this.logo.render = function (ctx) {
-        var isLight = IDE_Morph.prototype.isBright,
-            bg = myself.frameColor.toString();
-        ctx.fillStyle = bg;
+        var cy = Math.round((this.height() - 2) / 2) + 0.5;
+        // EzyCode black-and-yellow header bar
+        ctx.fillStyle = '#111827';
         ctx.fillRect(0, 0, this.width(), this.height());
+        ctx.fillStyle = '#FFC93C';
+        ctx.fillRect(0, this.height() - 2, this.width(), 2);
         // Crisp canvas-drawn EzyBlocks Plus wordmark (never taints world canvas)
         ctx.save();
         ctx.textBaseline = 'middle';
-        var cy = Math.round(this.height() / 2) + 0.5;
-        ctx.fillStyle = '#0ea5e9';
+        ctx.fillStyle = '#FFC93C';
         ctx.beginPath();
         if (ctx.roundRect) {
-            ctx.roundRect(4, 5, 28, 18, 4);
+            ctx.roundRect(8, 4, 34, 18, 4);
         } else {
-            ctx.rect(4, 5, 28, 18);
+            ctx.rect(8, 4, 34, 18);
         }
         ctx.fill();
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 11px sans-serif';
-        ctx.fillText('Ezy', 8, cy);
-        ctx.fillStyle = isLight ? '#0f172a' : '#f8fafc';
-        ctx.font = 'bold 11.5px sans-serif';
-        ctx.fillText('Blocks', 35, cy);
-        ctx.fillStyle = '#38bdf8';
-        ctx.font = 'bold 11.5px sans-serif';
-        ctx.fillText('Plus', 76, cy);
+        ctx.fillStyle = '#111827';
+        ctx.font = 'bold 12px sans-serif';
+        ctx.fillText('Ezy', 14, cy);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 13px sans-serif';
+        ctx.fillText('Blocks', 47, cy);
+        ctx.fillStyle = '#FFC93C';
+        ctx.font = 'bold 13px sans-serif';
+        ctx.fillText('Plus', 94, cy);
         ctx.restore();
     };
 
@@ -1232,7 +1233,13 @@ IDE_Morph.prototype.createControlBar = function () {
     }
 
     this.controlBar = new Morph();
-    this.controlBar.color = this.frameColor;
+    this.controlBar.color = new Color(17, 24, 39);
+    this.controlBar.render = function (ctx) {
+        ctx.fillStyle = '#111827';
+        ctx.fillRect(0, 0, this.width(), this.height());
+        ctx.fillStyle = '#FFC93C';
+        ctx.fillRect(0, this.height() - 2, this.width(), 2);
+    };
     this.controlBar.setHeight(this.logo.height()); // height is fixed
 
     // let users manually enforce re-layout when changing orientation
@@ -1609,9 +1616,9 @@ IDE_Morph.prototype.createControlBar = function () {
         settingsButton.setCenter(myself.controlBar.center());
         settingsButton.setLeft(
             Math.max(
-                this.left() - 55,
+                this.left() + 44,
                 Math.min(
-                    this.left(),
+                    this.left() + 44,
                     steppingButton.left() -
                         settingsButton.width() -
                         padding -
@@ -1706,7 +1713,7 @@ IDE_Morph.prototype.createControlBar = function () {
             IDE_Morph.prototype.isBright ? null : new Point(2, 1),
             myself.frameColor.darker(myself.buttonContrast)
         );
-        txt.color = myself.buttonLabelColor;
+        txt.color = WHITE;
 
         this.label = new FrameMorph();
         this.label.acceptsDrops = false;
