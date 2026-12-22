@@ -362,7 +362,7 @@ IDE_Morph.prototype.init = function (config) {
     this.hasChangedMedia = false;
 
     this.isAnimating = true;
-    this.paletteWidth = 270; // fits widest es-latam blocks cleanly
+    this.paletteWidth = (SnapTranslator.language === 'es-latam') ? 270 : 210;
     this.stageRatio = 1; // for IDE animations, e.g. when zooming
     this.performerMode = false;
     this.performerScale = 1;
@@ -987,6 +987,15 @@ IDE_Morph.prototype.applyConfigurations = function () {
             document.head.removeChild(translation);
         }
         SnapTranslator.language = lang;
+    this.paletteWidth = (lang === 'es-latam') ? 270 : 210;
+    if (typeof window !== 'undefined' && window.history && window.history.replaceState &&
+        window.location && /^https?:$/.test(window.location.protocol)) {
+        try {
+            var nextUrl = new URL(window.location.href);
+            nextUrl.searchParams.set('lang', lang);
+            window.history.replaceState(null, '', nextUrl.pathname + nextUrl.search + nextUrl.hash);
+        } catch (err) {}
+    }
         if (lang !== 'en') {
             refreshLater = true;
             translation = document.createElement('script');
