@@ -20,9 +20,9 @@ See also [`EZYBLOCKS-PLUS-NOTICE.md`](EZYBLOCKS-PLUS-NOTICE.md).
 
 - **Latin American Spanish (`es-latam`):** Added complete 100% Latin American Spanish translation (`locale/lang-es-latam.js`, 1,461/1,461 strings), generated reproducibly by `scripts/build-es-latam.js` and verified by `scripts/verify-es-latam.js`.
 - **Focused language set:** Restricted the Language menu, `src/locale.js`, `locale/`, and `sw.js` to **English** and **Español (Latinoamérica)** (`es-latam`).
-- **URL language selection:** Added `?lang=` query parameter support (including `es-latam` / `es_latam` / `es-419` / `es_419` normalization) in `src/gui.js` and query-string preservation on redirect in `index.html`.
+- **URL language selection:** Added `?lang=` query parameter support (including `es-latam` / `es_latam` / `es-419` / `es_419` normalization) in `src/gui.js` directly on `index.html` (serving the app at `/` with no `snap.html`).
 - **EzyBlocks Plus branding:** Added EzyCode favicon (`img/ezycode-favicon.svg`), canvas-drawn EzyBlocks Plus wordmark, and About dialog with AGPL-3.0 attribution and non-affiliation notice.
-- **Privacy:** Removed the third-party Matomo analytics snippet from `snap.html`.
+- **Privacy:** Removed the third-party Matomo analytics snippet from `index.html`.
 
 ## Local Development & Verification
 

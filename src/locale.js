@@ -193,7 +193,7 @@ SnapTranslator.dict.en = {
         'This item could not be opened in a new tab.\n' +
         'It has been saved to your browser\'s downloads folder.',
     'unable to export text':
-        'This item could not be exported from Snap!.\n' +
+        'This item could not be exported from EzyBlocks Plus.\n' +
         'It\'s likely that your project may contain a lot of media ' +
         '(sounds and images) or that you are using an older browser.' +
         'Please try using a recent version of Chrome, Firefox, or Safari.'
@@ -204,7 +204,7 @@ SnapTranslator.dict['es-latam'] = {
     'language_name':
         'Espa\u00F1ol (Latinoam\u00E9rica)',
     'language_translator':
-        'EzyCode (derived from Snap! Espa\u00F1ol)',
+        'EzyCode',
     'translator_e-mail':
         'contact@ezycode.tech',
     'last_changed':

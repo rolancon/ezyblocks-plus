@@ -204,7 +204,7 @@ function invoke(
             throw (new Error(
                 localize(
                     timeoutErrorMsg ||
-                        "a synchronous Snap! script has timed out")
+                        "a synchronous script has timed out")
                 )
             );
         }
@@ -826,7 +826,7 @@ Process.prototype.rawCompute = function (timeout) {
     while (this.context) {
         this.runStep();
         if (this.context && deadline && (Date.now() > deadline)) {
-            throw new Error("a synchronous Snap! script has timed out");
+            throw new Error("a synchronous script has timed out");
         }
     }
     return this.homeContext.inputs[0];
@@ -1651,7 +1651,7 @@ Process.prototype.reifyPredicate = function (topBlock, parameterNames) {
 
 Process.prototype.reportJSFunction = function (parmNames, body) {
     if (!this.enableJS) {
-        throw new Error('JavaScript extensions for Snap!\nare turned off');
+        throw new Error('JavaScript extensions\nare turned off');
     }
     return Function.apply(
         null,
@@ -6381,7 +6381,7 @@ Process.prototype.alert = function (data) {
     if (this.homeContext.receiver) {
         world = this.homeContext.receiver.world();
         if (world.isDevMode) {
-            alert('Snap! ' + data.itemsArray());
+            alert('EzyBlocks Plus: ' + data.itemsArray());
         }
     }
 };

@@ -2443,7 +2443,7 @@ SnapExtensions.primitives.set(
             } else {
                 throw new Error(
                     'unlisted extension url:\n"' + url + '"\n' +
-                    'JavaScript extensions for Snap!\nare turned off'
+                    'JavaScript extensions\nare turned off'
                 );
             }
         } else if (proc.context.accumulator.done) {

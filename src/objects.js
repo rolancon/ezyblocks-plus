@@ -10992,7 +10992,7 @@ StageMorph.prototype.startVideo = function() {
             localize('Camera not supported'),
             localize('Please make sure your web browser is up to date\n' +
                 'and your camera is properly configured. \n\n' +
-                'Some browsers also require you to access Snap!\n' +
+                'Some browsers also require you to access EzyBlocks Plus\n' +
                 'through HTTPS to use the camera.\n\n' +
                 'Please replace the "http://" part of the address\n' +
                 'in your browser by "https://" and try again.'),
@@ -16375,7 +16375,7 @@ WatcherMorph.prototype.importData = function (raw) {
         function txtOnlyMsg(ftype, anyway) {
             ide.confirm(
                 localize(
-                    'Snap! can only import "text" files. ' +
+                    'EzyBlocks Plus can only import "text" files. ' +
                         'You selected a file of type "' +
                         ftype +
                         '".'

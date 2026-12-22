@@ -53,6 +53,14 @@ const EXPLICIT_OVERRIDES = {
   "add a new sprite": "agregar un objeto nuevo",
   "add comment here...": "agregar comentario aquí…",
   "add comment": "agregar comentario",
+  // EzyBlocks Plus UI branding (no visible Snap! strings)
+  "About EzyBlocks Plus": "Acerca de EzyBlocks Plus",
+  "About Snap": "Acerca de EzyBlocks Plus",
+  "Cloud": "Nube",
+  "EzyCode website": "Sitio web de EzyCode",
+  "Snap! website": "Sitio web de EzyCode",
+  "Snap!Cloud": "Nube",
+  "JavaScript extensions are turned off": "Las extensiones de JavaScript están desactivadas",
 
   // All 96 previously empty strings in upstream lang-es.js -> natural Latin American Spanish
   "Adds features from the APL language supporting hyperblocks.": "Agrega características del lenguaje APL con soporte para hiperbloques.",

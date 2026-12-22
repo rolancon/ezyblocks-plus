@@ -544,7 +544,7 @@ IDE_Morph.prototype.openIn = function (world) {
     this.cloudMsg = getURL('https://snap.berkeley.edu/cloudmsg.txt');
     motd = getURL('https://snap.berkeley.edu/motd.txt');
     if (motd) {
-        this.inform('Snap!', motd);
+        this.inform('EzyBlocks Plus', motd);
     }
     */
 
@@ -1157,20 +1157,20 @@ IDE_Morph.prototype.createLogo = function () {
         ctx.fillStyle = '#0ea5e9';
         ctx.beginPath();
         if (ctx.roundRect) {
-            ctx.roundRect(6, 4, 38, 20, 4);
+            ctx.roundRect(4, 5, 28, 18, 4);
         } else {
-            ctx.rect(6, 4, 38, 20);
+            ctx.rect(4, 5, 28, 18);
         }
         ctx.fill();
         ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 12px sans-serif';
-        ctx.fillText('Ezy', 12, cy);
+        ctx.font = 'bold 11px sans-serif';
+        ctx.fillText('Ezy', 8, cy);
         ctx.fillStyle = isLight ? '#0f172a' : '#f8fafc';
-        ctx.font = 'bold 13px sans-serif';
-        ctx.fillText('Blocks', 49, cy);
+        ctx.font = 'bold 11.5px sans-serif';
+        ctx.fillText('Blocks', 35, cy);
         ctx.fillStyle = '#38bdf8';
-        ctx.font = 'bold 13px sans-serif';
-        ctx.fillText('Plus', 96, cy);
+        ctx.font = 'bold 11.5px sans-serif';
+        ctx.fillText('Plus', 76, cy);
         ctx.restore();
     };
 
@@ -1692,8 +1692,9 @@ IDE_Morph.prototype.createControlBar = function () {
                 ' (' + myself.scene.name + ')' : '';
         name = (myself.getProjectName() || localize('untitled'));
         if (!myself.config.preserveTitle) {
-            document.title = "Snap! " +
-                (myself.getProjectName() ? name : SnapVersion);
+            document.title = myself.getProjectName()
+                ? ('EzyBlocks Plus \u2014 ' + name)
+                : 'EzyBlocks Plus';
         }
         txt = new StringMorph(
             prefix + name +  scene + suffix,
@@ -3294,7 +3295,7 @@ IDE_Morph.prototype.droppedImage = function (aCanvas, name, embeddedData, src) {
             'Unable to import this image',
             'The picture you wish to import has been\n' +
                 'tainted by a restrictive cross-origin policy\n' +
-                'making it unusable for costumes in Snap!. \n\n' +
+                'making it unusable for costumes in EzyBlocks Plus. \n\n' +
                 'Try downloading this picture first to your\n' +
                 'computer, and import it from there.'
         );
@@ -4580,14 +4581,14 @@ IDE_Morph.prototype.snapMenu = function () {
         }
     );
     menu.addItem(
-        'Snap! website',
-        () => window.open('https://snap.berkeley.edu/', 'SnapWebsite')
+        'EzyCode website',
+        () => window.open('https://ezycode.tech/', 'EzyCodeWebsite')
     );
     menu.addItem(
         'Download source',
         () => window.open(
-                'https://github.com/jmoenig/Snap/releases/latest',
-                'SnapSource'
+                'https://github.com/rolancon/ezyblocks-plus',
+                'EzyBlocksPlusSource'
             )
     );
     if (world.isDevMode) {
@@ -5895,21 +5896,19 @@ IDE_Morph.prototype.aboutSnap = function () {
         module, btn1, btn2, btn3, btn4, licenseBtn, translatorsBtn,
         world = this.world();
 
-    aboutTxt = 'EzyBlocks Plus (based on Snap! ' + SnapVersion + ')\n'
-        + 'by EzyCode — https://ezycode.tech\n\n'
-        + 'Non-affiliation: EzyBlocks Plus and EzyCode are independent projects\n'
-        + 'and are NOT affiliated with, endorsed by, or sponsored by\n'
-        + 'UC Berkeley, SAP, or the Snap! team.\n\n'
-        + 'Upstream Snap! Build Your Own Blocks:\n'
-        + 'Copyright \u24B8 2008-2026 Jens M\u00F6nig and Brian Harvey\n'
-        + 'jens@moenig.org, bh@cs.berkeley.edu\n'
-        + 'Developed by the University of California, Berkeley and SAP.\n'
-        + 'Licensed under GNU Affero General Public License v3.0 (AGPLv3).\n'
-        + 'Upstream project: https://snap.berkeley.edu';
+    aboutTxt = 'EzyBlocks Plus\n'
+        + 'by EzyCode \u2014 https://ezycode.tech\n\n'
+        + 'Licensed under the GNU Affero General Public License v3.0 (AGPL-3.0).\n'
+        + 'Source code: https://github.com/rolancon/ezyblocks-plus\n\n'
+        + 'Based on open-source software developed by the\n'
+        + 'University of California, Berkeley and SAP\n'
+        + '(Copyright \u00A9 2008\u20132026 Jens M\u00F6nig and Brian Harvey).\n'
+        + 'Independent project by EzyCode \u2014 not affiliated with,\n'
+        + 'endorsed by, or sponsored by UC Berkeley or SAP.';
 
     noticeTxt = localize('License')
         + '\n\n'
-        + 'Snap! is free software: you can redistribute it and/or modify\n'
+        + 'EzyBlocks Plus is free software: you can redistribute it and/or modify\n'
         + 'it under the terms of the GNU Affero General Public License as\n'
         + 'published by the Free Software Foundation, either version 3 of\n'
         + 'the License, or (at your option) any later version.\n\n'
@@ -5921,13 +5920,10 @@ IDE_Morph.prototype.aboutSnap = function () {
 
         + 'You should have received a copy of the\n'
         + 'GNU Affero General Public License along with this program.\n'
-        + 'If not, see http://www.gnu.org/licenses/\n\n'
-
-        + 'Want to use Snap! but scared by the open-source license?\n'
-        + 'Get in touch with us, we\'ll make it work.';
+        + 'If not, see https://www.gnu.org/licenses/';
 
     creditsTxt = localize('Contributors')
-        + '\n\nNathan Dinsmore: Saving/Loading, Snap-Logo Design, '
+        + '\n\nNathan Dinsmore: Saving/Loading, Logo Design, '
         + '\ncountless bugfixes and optimizations'
         + '\nMichael Ball: Time/Date UI, Library Import Dialog,'
         + '\ncountless bugfixes and optimizations'
@@ -5945,7 +5941,7 @@ IDE_Morph.prototype.aboutSnap = function () {
         + '\n"Ava" Yuan Yuan, Deborah Servilla: Graphic Effects'
         + '\nKyle Hotchkiss: Block search design'
         + '\nBrian Broll: Many bugfixes and optimizations'
-        + '\nEckart Modrow: SciSnap! Extension'
+        + '\nEckart Modrow: Sci Extension'
         + '\nBambi Brewer: Birdbrain Robotics Extension Support'
         + '\nGlen Bull & team: TuneScope Music Extension'
         + '\nIan Reynolds: UI Design, Event Bindings, '
@@ -5968,7 +5964,7 @@ IDE_Morph.prototype.aboutSnap = function () {
         + 'Jahrd, Derec, Jamet, Sarron, Aleassa, and Lirin costumes '
         + 'are watercolor\n paintings by Meghan Taylor and represent '
         + 'characters from her webcomic\nProphecy of the Circle, '
-        + 'licensed to us only for use in Snap! projects. '
+        + 'licensed to us only for use in projects. '
         + '\nMeghan also painted the Tad costumes, '
         + 'which are in the public domain.';
 
@@ -6016,7 +6012,7 @@ IDE_Morph.prototype.aboutSnap = function () {
         return tm;
     }
 
-    dlg.inform('About Snap', aboutTxt, world, this.logo.cachedTexture);
+    dlg.inform('About EzyBlocks Plus', aboutTxt, world);
     btn1 = dlg.buttons.children[0];
     translatorsBtn = dlg.addButton(
         () => {
@@ -7497,7 +7493,7 @@ IDE_Morph.prototype.autoLoadExtensions = function (optionalScene) {
         } else {
             // throw new Error(
                 'unlisted extension url:\n"' + url + '"\n' +
-                'JavaScript extensions for Snap!\nare turned off'
+                'JavaScript extensions\nare turned off'
             );
         */
         }
@@ -9790,7 +9786,7 @@ IDE_Morph.prototype.verifyProject = function (body) {
     var encodedBody = JSON.stringify(body);
     if (encodedBody.length > Cloud.MAX_FILE_SIZE) {
         new DialogBoxMorph().inform(
-            'Snap!Cloud - Cannot Save Project',
+            'Cloud - Cannot Save Project',
             'The media inside this project exceeds 10 MB.\n' +
                 'Please reduce the size of costumes or sounds.\n',
             this.world(),
@@ -9965,7 +9961,7 @@ IDE_Morph.prototype.cloudResponse = function () {
             response = response.substring(0, 50) + '...';
         }
         new DialogBoxMorph().inform(
-            'Snap!Cloud',
+            'Cloud',
             'http://'
                 + url + ':\n\n'
                 + 'responds:\n'
@@ -9993,7 +9989,7 @@ IDE_Morph.prototype.cloudError = function () {
             return;
         }
         new DialogBoxMorph().inform(
-            'Snap!Cloud',
+            'Cloud',
             (url ? url + '\n' : '')
                 + response,
             this.world(),
@@ -10210,7 +10206,7 @@ IDE_Morph.prototype.warnAboutIE = function () {
         dlg = new DialogBoxMorph();
         txt = new TextMorph(
             'Please do not use Internet Explorer.\n' +
-                'Snap! runs best in a web-standards\n' +
+                'EzyBlocks Plus runs best in a web-standards\n' +
                 'compliant browser',
             dlg.fontSize,
             dlg.fontStyle,
@@ -10246,13 +10242,13 @@ IDE_Morph.prototype.warnAboutDev = function () {
     }
     this.inform(
         "CAUTION! Development Version",
-        'This version of Snap! is being developed.\n' +
+        'This version of EzyBlocks Plus is being developed.\n' +
             '*** It is NOT supported for end users. ***\n' +
             'Saving a project in THIS version is likely to\n' +
             'make it UNUSABLE or DEFECTIVE for current and\n' +
             'even future official versions!\n\n' +
             'visit https://snap.berkeley.edu/run\n' +
-            'for the official Snap! installation.'
+            'for the official EzyBlocks Plus installation.'
     ).nag = true;
 };
 
@@ -14608,7 +14604,7 @@ CamSnapshotDialogMorph.prototype.enabled = true;
 CamSnapshotDialogMorph.prototype.notSupportedMessage =
 	'Please make sure your web browser is up to date\n' +
 	'and your camera is properly configured. \n\n' +
-	'Some browsers also require you to access Snap!\n' +
+	'Some browsers also require you to access EzyBlocks Plus\n' +
 	'through HTTPS to use the camera.\n\n' +
     'Please replace the "http://" part of the address\n' +
     'in your browser by "https://" and refresh the page.';

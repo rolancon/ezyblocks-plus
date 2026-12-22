@@ -3910,7 +3910,7 @@ BlockMorph.prototype.userMenu = function () {
             'compile',
             () => this.setSelector(compiledAlternatives[this.selector]),
             'experimental!\nmake this reporter fast and uninterruptable\n' +
-                'CAUTION: Errors in the ring\ncan break your Snap! session!'
+                'CAUTION: Errors in the ring\ncan break your session!'
         );
     } else if (
         contains(
@@ -11984,7 +11984,7 @@ InputSlotMorph.prototype.menuFromDict = function (
 
     if (choices instanceof Function) {
         if (!Process.prototype.enableJS) {
-            menu.addItem('JavaScript extensions for Snap!\nare turned off');
+            menu.addItem('JavaScript extensions\nare turned off');
             return menu;
         }
         choices = choices.call(this);

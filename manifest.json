@@ -55,8 +55,9 @@
     }
   ],
   "lang": "en-US",
-  "start_url": "./snap.html",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "white",
-  "theme_color": "white"
+  "theme_color": "white",
+  "description": "EzyBlocks Plus — visual blocks editor by EzyCode"
 }

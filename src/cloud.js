@@ -150,7 +150,7 @@ Cloud.prototype.encodeDict = function (dict) {
 
 Cloud.genericErrorMessage =
     'There was an error while trying to access\n' +
-    'a Snap!Cloud service. Please try again later.';
+    'the Cloud service. Please try again later.';
 
 Cloud.prototype.genericError = function () {
     throw new Error(Cloud.genericErrorMessage);
@@ -251,7 +251,7 @@ Cloud.prototype.withCredentialsRequest = function (
                     wantsRawResponse,
                     body);
             } else {
-                onError.call(this, 'You are not logged in', 'Snap!Cloud');
+                onError.call(this, 'You are not logged in', 'Cloud');
             }
         }
     );
@@ -434,7 +434,7 @@ Cloud.prototype.saveProject = function (projectName, body, onSuccess, onError) {
                     body // POST body
                 );
             } else {
-                onError.call(this, 'You are not logged in', 'Snap!Cloud');
+                onError.call(this, 'You are not logged in', 'Cloud');
             }
         }
     );

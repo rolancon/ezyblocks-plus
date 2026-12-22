@@ -8,9 +8,10 @@ if (self.location.hostname === 'localhost' ||
     cacheBuster = Date.now();
 }
 var snapVersion = '12.4.6',
-    cacheName = `ezyblocks-plus-pwa-${snapVersion}`,
+    cacheName = `ezyblocks-plus-pwa-${snapVersion}-v2`,
     filesToCache = [
-        'snap.html',
+        './',
+        'index.html',
 
         // program
         'src/morphic.js',
