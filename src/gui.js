@@ -362,7 +362,7 @@ IDE_Morph.prototype.init = function (config) {
     this.hasChangedMedia = false;
 
     this.isAnimating = true;
-    this.paletteWidth = 200; // initially same as logo width
+    this.paletteWidth = 270; // fits widest es-latam blocks cleanly
     this.stageRatio = 1; // for IDE animations, e.g. when zooming
     this.performerMode = false;
     this.performerScale = 1;
@@ -1898,7 +1898,7 @@ IDE_Morph.prototype.createCategories = function () {
             len = primCats.length,
             halve = Math.ceil(len / 2),
             border = 3,
-            xPadding = (200 // myself.logo.width()
+            xPadding = (myself.paletteWidth // matches palette width
                 - border
                 - buttonWidth * 2) / 3,
             yPadding = 2,
@@ -2119,7 +2119,7 @@ IDE_Morph.prototype.createPalette = function (forSearching) {
         this.droppedImage(aCanvas, name, embeddedData, 'palette');
     };
 
-    this.palette.setWidth(this.logo.width());
+    this.palette.setWidth(this.paletteWidth);
     this.add(this.palette);
     return this.palette;
 };
