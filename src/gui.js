@@ -865,7 +865,7 @@ IDE_Morph.prototype.openIn = function (world) {
 
     if (location.protocol === 'file:') {
         Process.prototype.enableJS = true;
-    } else if (!this.config.noCloud) {
+    } else if (!this.config.noCloud && !this.cloud.disabled) {
         // honor config.noCloud here at startup: applyConfigurations() below
         // does disable the cloud, but only after these requests would
         // already have been sent
@@ -1625,9 +1625,9 @@ IDE_Morph.prototype.createControlBar = function () {
         settingsButton.setCenter(myself.controlBar.center());
         settingsButton.setLeft(
             Math.max(
-                this.left() + 44,
+                this.left() - 3,
                 Math.min(
-                    this.left() + 44,
+                    this.left() - 3,
                     steppingButton.left() -
                         settingsButton.width() -
                         padding -
