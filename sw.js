@@ -8,7 +8,7 @@ if (self.location.hostname === 'localhost' ||
     cacheBuster = Date.now();
 }
 var snapVersion = '12.4.6',
-    cacheName = `ezyblocks-plus-pwa-${snapVersion}-v12`,
+    cacheName = `ezyblocks-plus-pwa-${snapVersion}-v13`,
     filesToCache = [
         './',
         'index.html',
@@ -823,6 +823,7 @@ var snapVersion = '12.4.6',
 console.log('service worker executed', snapVersion);
 /* Start the service worker and cache all of the app's content */
 self.addEventListener('install', function(e) {
+    self.skipWaiting();
     e.waitUntil(
         caches.open(cacheName).then(function(cache) {
             return cache.addAll(filesToCache);
@@ -831,7 +832,6 @@ self.addEventListener('install', function(e) {
 });
 
 self.addEventListener('activate', (evt) => {
-    self.skipWaiting();
     evt.waitUntil(
         caches.keys().then((keyList) => {
             return Promise.all(keyList.map((key) => {
@@ -839,9 +839,8 @@ self.addEventListener('activate', (evt) => {
                     return caches.delete(key);
                 }
             }));
-        })
+        }).then(() => self.clients.claim())
     );
-    self.clients.claim();
 });
 
 /* Serve cached content when offline */
