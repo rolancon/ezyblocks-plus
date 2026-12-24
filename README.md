@@ -1,6 +1,6 @@
 # EzyBlocks Plus
 
-**EzyBlocks Plus** is [EzyCode](https://ezycode.tech)'s Snap!-based blocks editor for kids aged 10–14, bridging from Scratch-style blocks to first-class functions, expressions, data types, and lists in the EzyCode Snap! workbooks.
+**EzyBlocks Plus** is [EzyCode](https://ezycode.tech)'s Snap!-based blocks editor for kids aged 12–16, bridging from Scratch-style blocks to first-class functions, expressions, data types, and lists in the EzyCode Snap! workbooks.
 
 - Live editor: <https://ezycode.tech/blocks/plus/>
 - Languages included in EzyBlocks Plus: **English (`en`)** and **Español (Latinoamérica) (`es-latam`)** (100% translated, 1,461 / 1,461 strings).
