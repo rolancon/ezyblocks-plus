@@ -210,3 +210,14 @@ SnapTranslator.dict['es-latam'] = {
     'last_changed':
         '2026-12-22'
 };
+
+SnapTranslator.dict.nl = {
+    'language_name':
+        'Nederlands',
+    'language_translator':
+        'Joek van Montfort, Sjoerd Dirk Meijer, Frank Sierens, Jan-Gerard van der Toorn, Jule Rapp, Nykki Rusticus',
+    'translator_e-mail':
+        'joek@xota.nl, sjoerddirk@fromScratchEd.nl, frank.sierens@telenet.be, jg.2019@xs4all.nl, zonykki@gmail.com',
+    'last_changed':
+        '2024-04-15'
+};

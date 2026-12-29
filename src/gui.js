@@ -1233,6 +1233,13 @@ IDE_Morph.prototype.createLogo = function () {
         ctx.textBaseline = 'middle';
         ctx.fillText(pillLabel, pillX + pillPadX, pillY + pillH / 2 + 0.5);
         ctx.restore();
+        // Remember where the pill is drawn (canvas pixels), so clicks on it reload the editor.
+        this.ezyPillBounds = {
+            left: pillX,
+            right: pillX + pillW,
+            top: pillY,
+            bottom: pillY + pillH
+        };
     };
 
     this.logo.renderCachedTexture = function (ctx) {
@@ -1244,8 +1251,40 @@ IDE_Morph.prototype.createLogo = function () {
         this.changed();
     };
 
-    this.logo.mouseClickLeft = function () {
+    this.logo.ezyPillHit = function (pos) {
+        var pill = this.ezyPillBounds,
+            ratio,
+            x;
+        if (!pill || !pos) {
+            return false;
+        }
+        ratio = (this.cachedTexture && this.cachedTexture.width) ?
+                this.cachedTexture.width / this.width() : 1;
+        x = (pos.x - this.left() - 5) * ratio;
+        return x >= pill.left - 2 && x <= pill.right + 2;
+    };
+
+    this.logo.mouseClickLeft = function (pos) {
+        // Clicking anywhere on the yellow "EzyBlocks Plus" pill reloads the editor
+        // (the URL keeps ?lang=, so the current language stays).
+        if (this.ezyPillHit(pos)) {
+            window.location.reload();
+            return;
+        }
         myself.snapMenu();
+    };
+
+    this.logo.mouseMove = function (pos) {
+        var canvas = this.world() && this.world().worldCanvas;
+        if (canvas) {
+            canvas.style.cursor = this.ezyPillHit(pos) ? 'pointer' : 'default';
+        }
+    };
+    this.logo.mouseLeave = function () {
+        var canvas = this.world() && this.world().worldCanvas;
+        if (canvas) {
+            canvas.style.cursor = 'default';
+        }
     };
 
     this.logo.color = BLACK;
