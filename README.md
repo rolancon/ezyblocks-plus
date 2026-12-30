@@ -40,3 +40,8 @@ To regenerate `locale/lang-es-latam.js` from an upstream Snap! `locale/lang-es.j
 ```bash
 node scripts/build-es-latam.js /path/to/upstream-snap/locale/lang-es.js
 ```
+
+## Contributors
+
+- [rolancon](https://github.com/rolancon)
+- Grok Bot
